@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopet - Circular Bioeconomy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .main-logo {
+            width: 180px;
+            height: 180px;
+            margin: 0 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .project-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-subtitle {
+            font-size: 1.5rem;
+            color: #34495e;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h2 {
+            color: #27ae60;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #2980b9;
+            font-size: 1.3rem;
+            margin: 20px 0 10px 0;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            background: linear-gradient(90deg, #e8f5e8, transparent);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            transition: all 0.3s ease;
+        }
+
+        .features-list li:hover {
+            background: linear-gradient(90deg, #d5f0d5, transparent);
+            transform: translateX(5px);
+        }
+
+        .features-list li strong {
+            color: #27ae60;
+            font-size: 1.1rem;
+        }
+
+        .outcomes-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .outcomes-list li {
+            background: linear-gradient(90deg, #e8f4fd, transparent);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .outcomes-list li:hover {
+            background: linear-gradient(90deg, #d0ebf7, transparent);
+            transform: translateX(5px);
+        }
+
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer h3 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .institutions-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .institution-logo {
+            width: 140px;
+            height: 140px;
+            transition: transform 0.3s ease;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .institution-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .institution-logo[src="msa-university-logo.png"] {
+            width: 200px;
+            height: 200px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .project-title {
+                font-size: 2.5rem;
+            }
+            
+            .project-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .main-logo {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .institutions-logos {
+                gap: 20px;
+            }
+            
+            .institution-logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .institution-logo[src="msa-university-logo.png"] {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img class="main-logo" src="loopet-logo.png" alt="Loopet Logo">
+            </div>
+            <h1 class="project-title">Loopet</h1>
+            <p class="project-subtitle">Circular Bioeconomy Solution</p>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">1.5M</div>
+                    <div class="stat-label">Tonnes Annual Waste</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">Pollution Reduction</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">Cost Reduction</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-grid">
+            <div class="card">
+                <h2>Vision</h2>
+                <p>Loopet transforms Egypt's 1.5 million tonnes of annual poultry waste into sustainable, protein-rich feed for aquaculture and pets. Using biotechnology, AI, and environmental science, we address the environmental and health risks of traditional disposal methods, creating a cost-effective solution that reduces pollution by up to 60% and meets nutritional standards.</p>
+            </div>
+
+            <div class="card">
+                <h2>Key Features</h2>
+                <ul class="features-list">
+                    <li><strong>Sustainable Waste Management:</strong> Converts poultry waste into valuable feed, minimizing environmental impact.</li>
+                    <li><strong>AI-Driven Optimization:</strong> Utilizes AI modeling to optimize feed formulation and processing efficiency.</li>
+                    <li><strong>Cost-Effective Production:</strong> Cuts feed production costs by up to 60% compared to traditional methods.</li>
+                    <li><strong>Nutrient Recovery:</strong> Preserves essential nutrients, creating high-quality feed for aquaculture and pets.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Outcomes</h2>
+                <ul class="outcomes-list">
+                    <li>High-quality, protein-rich feed that meets nutritional standards for fish and pets.</li>
+                    <li>Significant reduction in environmental pollution through sustainable waste recycling.</li>
+                    <li>Cost-efficient production model, scalable for industrial application.</li>
+                    <li>Contribution to Egypt's bioeconomy through innovative waste-to-value solutions.</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <h3>Developed At</h3>
+            <p><strong>Prototyping Lab, Faculty of Biotechnology, MSA University</strong></p>
+            
+            <div class="institutions-logos">
+                <!-- Prototyping Lab Logo -->
+                <img class="institution-logo" src="prototyping-lab-logo.png" alt="Prototyping Lab Logo">
+
+                <!-- MSA University Logo -->
+                <img class="institution-logo" src="msa-university-logo.png" alt="MSA University Logo">
+
+                <!-- Faculty of Biotechnology Logo -->
+                <img class="institution-logo" src="biotechnology-faculty-logo.png" alt="Faculty of Biotechnology Logo">
+
+                <!-- Loopet Simple Logo -->
+                <img class="institution-logo" src="loopet-logo.png" alt="Loopet Logo">
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
